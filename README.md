@@ -2,7 +2,7 @@
 
 A command-line utility built in Bash to compress and archive log directories into timestamped `.tar.gz` files while keeping an audit log of every archive created.
 
-Project URL: https://roadmap.sh
+Solution for the [Log Archive Tool](https://roadmap.sh) project on roadmap.sh (`https://roadmap.sh`).
 
 ## Features
 - Accepts a target log directory via CLI argument (`log-archive <log-directory>`).
@@ -10,12 +10,10 @@ Project URL: https://roadmap.sh
 - Compresses logs into `logs_archive_YYYYMMDD_HHMMSS.tar.gz` inside an `archives/` directory.
 - Appends execution timestamps and archive filenames to `archives/archive.log`.
 
-## Installation & Usage
+## Usage
 
-1. Clone the repository and make the script executable:
+1. Make the script executable:
    ```bash
-   git clone https://github.com<YOUR-USERNAME>/log-archive-tool.git
-   cd log-archive-tool
    chmod +x log-archive
    ```
 
@@ -24,7 +22,7 @@ Project URL: https://roadmap.sh
    ./log-archive /var/log/apt
    ```
 
-3. *(Optional)* Move or symlink the script to `/usr/local/bin` to run it globally:
+3. *(Optional)* Symlink the script to `/usr/local/bin` to run it globally:
    ```bash
    sudo ln -s "\$(pwd)/log-archive" /usr/local/bin/log-archive
    log-archive /var/log/apt
