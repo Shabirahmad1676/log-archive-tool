@@ -1,0 +1,37 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+# 1. Check if the user provided a log directory argument
+if [ -z "${1:-}" ]; then
+  echo "Usage: log-archive <log-directory>" >&2
+  exit 1
+fi
+
+LOG_DIR="$1"
+
+# 2. Verify the directory exists and is readable
+if [ ! -d "$LOG_DIR" ]; then
+  echo "Error: '$LOG_DIR' is not a valid directory." >&2
+  exit 1
+fi
+
+if [ ! -r "$LOG_DIR" ]; then
+  echo "Error: Permission denied reading '$LOG_DIR'." >&2
+  exit 1
+fi
+
+# 3. Create the archives directory if it doesn't exist
+ARCHIVE_DIR="./archives"
+mkdir -p "$ARCHIVE_DIR"
+
+# 4. Generate timestamped archive name matching roadmap.sh format
+TIMESTAMP=$(date +"%Y%m%d_%H%M%S")
+ARCHIVE_NAME="logs_archive_${TIMESTAMP}.tar.gz"
+ARCHIVE_PATH="${ARCHIVE_DIR}/${ARCHIVE_NAME}"
+
+# 5. Compress the logs into a .tar.gz file
+tar -czf "$ARCHIVE_PATH" -C "$(dirname "$LOG_DIR")" "$(basename "$LOG_DIR")"
+
+# 6. Log the date and time of the archive to a file
+echo "[$(date +"%Y-%m-%d %H:%M:%S")] Archived '$LOG_DIR' -> '$ARCHIVE_NAME'" >> "${ARCHIVE_DIR}/archive.log"
+echo "Success: Logs archived to $ARCHIVE_PATH"
