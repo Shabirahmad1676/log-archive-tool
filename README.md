@@ -2,7 +2,7 @@
 
 A command-line utility built in Bash to compress and archive log directories into timestamped `.tar.gz` files while keeping an audit log of every archive created.
 
-Solution for the [Log Archive Tool](https://roadmap.sh) project on roadmap.sh (`https://roadmap.sh`).
+Solution for the [Log Archive Tool](https://roadmap.sh/projects/log-archive-tool) project on roadmap.sh (`https://roadmap.sh`).
 
 ## Features
 - Accepts a target log directory via CLI argument (`log-archive <log-directory>`).
